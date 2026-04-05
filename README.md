@@ -13,6 +13,7 @@ Producer → Kafka → Consumer → JSON (Data Lake) → PostgreSQL (Data Wareho
 - Docker
 
 ## 📂 Project Structure
+```text
 kafka-event-demo/
 │
 ├── producer/
@@ -21,10 +22,10 @@ kafka-event-demo/
 ├── consumer/
 │ └── consumer.py # Consumes events from Kafka and writes to JSON/PostgreSQL
 │
-├── events.json # JSON file for Data Lake simulation
 ├── docker-compose.yml # Kafka, Zookeeper, PostgreSQL services
 ├── requirements.txt # Python dependencies
 └── README.md # Project documentation
+```
 
 
 ## ⚙️ How to Run
@@ -76,17 +77,18 @@ SELECT * FROM events;
 -- Count events by action
 SELECT action, COUNT(*) FROM events GROUP BY action;
 ```
-📌 Features
-*Real-time event streaming with Kafka
-*Data storage in JSON (Data Lake simulation)
-*Data storage in PostgreSQL (Data Warehouse)
-*Dockerized infrastructure for easy setup
 
-💡 Notes
-Make sure Docker and Python 3.11+ are installed
-Activate your virtual environment before running Python scripts:
+## 📌 Features
+* **Real-time event streaming** with Kafka.
+* **Data storage in JSON** (Data Lake simulation).
+* **Data storage in PostgreSQL** (Data Warehouse).
+* **Dockerized infrastructure** for easy setup.
+
+## 💡 Notes
+* Data (JSON file and PostgreSQL records) is not stored in the repository
+* Make sure **Docker** and **Python 3.11+** are installed.
+* Activate your virtual environment before running Python scripts:
 ```bash
 source venv/bin/activate
 pip install -r requirements.txt
 ```
-
